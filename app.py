@@ -113,12 +113,17 @@ with col_right:
                     ),
                     user_message=(
                         f"Team analysis:\n\n{step1}\n\n"
-                        "Identify the top 3 bottlenecks. Be concise — 3-4 lines per bottleneck. For each:\n"
-                        "- Name the problem\n"
-                        "- Hours lost per year (one line of math)\n"
-                        "- Cost in dollars (assume $25/hour)\n"
-                        "- Who is affected\n\n"
-                        "Rank from most to least costly. Keep the total response under 400 words."
+                        "Identify the top 3 bottlenecks. Use EXACTLY this format and nothing else:\n\n"
+                        "BOTTLENECK 1: [problem name]\n"
+                        "Cost: [hours/year] hours × $25 = $[total]/year\n"
+                        "Affected: [who]\n\n"
+                        "BOTTLENECK 2: [problem name]\n"
+                        "Cost: [hours/year] hours × $25 = $[total]/year\n"
+                        "Affected: [who]\n\n"
+                        "BOTTLENECK 3: [problem name]\n"
+                        "Cost: [hours/year] hours × $25 = $[total]/year\n"
+                        "Affected: [who]\n\n"
+                        "Nothing else. No extra paragraphs."
                     )
                 )
             with st.expander("🩺 Step 2: Bottleneck Diagnosis", expanded=True):
