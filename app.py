@@ -122,7 +122,7 @@ with col_right:
             with st.spinner("🔍 Step 1: Analyzing team structure and metrics..."):
                 step1 = call_claude(
                     client,
-                    max_tokens=1024,
+                    max_tokens=2048,
                     system_prompt="You are a workflow analyst. Extract information clearly using bullet points.",
                     user_message=(
                         f"Workflow description:\n\n{workflow_input}\n\n"
