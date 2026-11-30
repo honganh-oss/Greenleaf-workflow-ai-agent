@@ -35,16 +35,19 @@ What the manager says:
 
 
 def call_claude(client, system_prompt, user_message, max_tokens=2048):
-    response = client.messages.create(
-        model="claude-haiku-5-5",
-        max_tokens=max_tokens,
-        system=system_prompt,
-        messages=[{"role": "user", "content": user_message}]
-    )
-    for block in response.content:
-        if block.type == "text":
-            return block.text
-    return ""
+    try:
+        response = client.messages.create(
+            model="claude-haiku-5-5",
+            max_tokens=max_tokens,
+            system=system_prompt,
+            messages=[{"role": "user", "content": user_message}]
+        )
+        for block in response.content:
+            if block.type == "text":
+                return block.text
+        return "[No text response received]"
+    except Exception as e:
+        return f"[Error: {str(e)}]"
 
 
 def build_report(workflow_input, step1, step2, step3, step4):
@@ -144,16 +147,11 @@ with col_right:
                     system_prompt="You are a business process consultant. Be extremely concise.",
                     user_message=(
                         f"Team analysis:\n\n{step1}\n\n"
-                        "List the top 3 bottlenecks using EXACTLY this format:\n\n"
-                        "BOTTLENECK 1: [name]\n"
-                        "Cost: [hours/year] hrs × $25 = $[total]/year\n"
-                        "Affected: [who]\n\n"
-                        "BOTTLENECK 2: [name]\n"
-                        "Cost: [hours/year] hrs × $25 = $[total]/year\n"
-                        "Affected: [who]\n\n"
-                        "BOTTLENECK 3: [name]\n"
-                        "Cost: [hours/year] hrs × $25 = $[total]/year\n"
-                        "Affected: [who]"
+                        "Identify the top 3 bottlenecks. For each one, write 3 lines:\n"
+                        "1. The problem name\n"
+                        "2. Hours lost per year and cost at $25/hour\n"
+                        "3. Who is most affected\n\n"
+                        "Be short. No extra paragraphs. Just the 3 bottlenecks."
                     )
                 )
             with st.expander("🩺 Step 2: Bottleneck Diagnosis", expanded=True):
