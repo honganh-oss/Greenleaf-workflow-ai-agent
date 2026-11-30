@@ -39,7 +39,7 @@ What the manager says:
 def call_claude(client, system_prompt, user_message):
     response = client.messages.create(
         model="claude-haiku-5-5",
-        max_tokens=1500,
+        max_tokens=2048,
         system=system_prompt,
         messages=[{"role": "user", "content": user_message}]
     )
@@ -113,12 +113,12 @@ with col_right:
                     ),
                     user_message=(
                         f"Team analysis:\n\n{step1}\n\n"
-                        "Identify the top 3 bottlenecks. For each:\n"
+                        "Identify the top 3 bottlenecks. Be concise — 3-4 lines per bottleneck. For each:\n"
                         "- Name the problem\n"
-                        "- Calculate hours lost per year (show the math)\n"
-                        "- Estimate cost in dollars (assume $25/hour)\n"
-                        "- Who is most affected\n\n"
-                        "Rank from most to least costly."
+                        "- Hours lost per year (one line of math)\n"
+                        "- Cost in dollars (assume $25/hour)\n"
+                        "- Who is affected\n\n"
+                        "Rank from most to least costly. Keep the total response under 400 words."
                     )
                 )
             with st.expander("🩺 Step 2: Bottleneck Diagnosis", expanded=True):
