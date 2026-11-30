@@ -125,7 +125,7 @@ with col_right:
             with st.spinner("🔍 Step 1: Analyzing team structure and metrics..."):
                 step1 = call_claude(
                     client,
-                    max_tokens=2048,
+                    max_tokens=4096,
                     system_prompt="You are a workflow analyst. Extract information clearly using bullet points.",
                     user_message=(
                         f"Workflow description:\n\n{workflow_input}\n\n"
@@ -143,7 +143,7 @@ with col_right:
             with st.spinner("🩺 Step 2: Diagnosing bottlenecks..."):
                 step2 = call_claude(
                     client,
-                    max_tokens=2048,
+                    max_tokens=4096,
                     system_prompt="You are a business process consultant who identifies workflow bottlenecks.",
                     user_message=(
                         f"Here is a team's workflow description:\n\n{workflow_input}\n\n"
@@ -160,7 +160,7 @@ with col_right:
             with st.spinner("💡 Step 3: Generating AI recommendations..."):
                 step3 = call_claude(
                     client,
-                    max_tokens=3000,
+                    max_tokens=4096,
                     system_prompt="You are an AI solutions architect. Recommend practical AI automations. Be thorough but clear.",
                     user_message=(
                         f"Here are the 3 bottlenecks:\n\n{step2}\n\n"
@@ -180,7 +180,7 @@ with col_right:
             with st.spinner("🗓️ Step 4: Building 30-day action plan..."):
                 step4 = call_claude(
                     client,
-                    max_tokens=3000,
+                    max_tokens=4096,
                     system_prompt="You are a project manager. Create a realistic, prioritized action plan. Be specific and complete.",
                     user_message=(
                         f"Recommended solutions:\n\n{step3}\n\n"
@@ -217,3 +217,4 @@ st.caption(
     "Built with Claude AI · 4-step agent reasoning · "
     "Each step builds on the previous, then compiles a downloadable report."
 )
+
