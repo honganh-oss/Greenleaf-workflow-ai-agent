@@ -183,13 +183,13 @@ with col_right:
                     max_tokens=4096,
                     system_prompt="You are a project manager. Create a realistic, prioritized action plan. Be specific and complete.",
                     user_message=(
-                        f"Recommended solutions:\n\n{step3}\n\n"
-                        "Create a complete 30-day roadmap with these 4 weeks:\n\n"
-                        "Week 1 (Days 1-7): Quick wins — zero budget actions\n"
-                        "Week 2 (Days 8-14): Setup — what needs to be built\n"
-                        "Week 3 (Days 15-21): Pilot — small group test\n"
-                        "Week 4 (Days 22-30): Measure — metrics to track success\n\n"
-                        "End with the total estimated hours saved per week."
+                        f"A team has these 3 workflow problems:\n\n{step2}\n\n"
+                        "Create a 30-day implementation roadmap. Write ALL 4 weeks — do not stop early.\n\n"
+                        "Week 1 (Days 1-7): Quick wins, zero budget\n"
+                        "Week 2 (Days 8-14): Build and configure the tools\n"
+                        "Week 3 (Days 15-21): Pilot with a small group\n"
+                        "Week 4 (Days 22-30): Measure results and decide on full rollout\n\n"
+                        "End with: total hours saved per week once fully implemented."
                     )
                 )
             with st.expander("🗓️ Step 4: 30-Day Action Plan", expanded=True):
@@ -217,4 +217,3 @@ st.caption(
     "Built with Claude AI · 4-step agent reasoning · "
     "Each step builds on the previous, then compiles a downloadable report."
 )
-
