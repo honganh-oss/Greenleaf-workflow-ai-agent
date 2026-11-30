@@ -184,12 +184,13 @@ with col_right:
                     system_prompt="You are a project manager. Create a realistic, prioritized action plan. Be specific and complete.",
                     user_message=(
                         f"A team has these 3 workflow problems:\n\n{step2}\n\n"
-                        "Create a 30-day implementation roadmap. Write ALL 4 weeks — do not stop early.\n\n"
-                        "Week 1 (Days 1-7): Quick wins, zero budget\n"
-                        "Week 2 (Days 8-14): Build and configure the tools\n"
-                        "Week 3 (Days 15-21): Pilot with a small group\n"
-                        "Week 4 (Days 22-30): Measure results and decide on full rollout\n\n"
-                        "End with: total hours saved per week once fully implemented."
+                        "Write a 30-day action plan. Use ONLY bullet points — no tables, no headers inside weeks, no long explanations.\n\n"
+                        "Week 1 (Days 1-7): [3 bullet points, quick wins]\n"
+                        "Week 2 (Days 8-14): [3 bullet points, setup]\n"
+                        "Week 3 (Days 15-21): [3 bullet points, pilot]\n"
+                        "Week 4 (Days 22-30): [3 bullet points, measure]\n\n"
+                        "Final line: Total hours saved per week once done.\n\n"
+                        "Keep the entire response under 300 words."
                     )
                 )
             with st.expander("🗓️ Step 4: 30-Day Action Plan", expanded=True):
