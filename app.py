@@ -143,15 +143,14 @@ with col_right:
             with st.spinner("🩺 Step 2: Diagnosing bottlenecks..."):
                 step2 = call_claude(
                     client,
-                    max_tokens=512,
-                    system_prompt="You are a business process consultant. Be extremely concise.",
+                    max_tokens=2048,
+                    system_prompt="You are a business process consultant who identifies workflow bottlenecks.",
                     user_message=(
-                        f"Team analysis:\n\n{step1}\n\n"
-                        "Identify the top 3 bottlenecks. For each one, write 3 lines:\n"
-                        "1. The problem name\n"
-                        "2. Hours lost per year and cost at $25/hour\n"
-                        "3. Who is most affected\n\n"
-                        "Be short. No extra paragraphs. Just the 3 bottlenecks."
+                        f"Here is a team's workflow description:\n\n{workflow_input}\n\n"
+                        "Identify the top 3 most costly bottlenecks. "
+                        "For each bottleneck write: its name, hours lost per year with the calculation, "
+                        "estimated cost at $25/hour, and who is affected. "
+                        "Keep each bottleneck to 4-5 lines. Number them 1, 2, 3."
                     )
                 )
             with st.expander("🩺 Step 2: Bottleneck Diagnosis", expanded=True):
